@@ -1,5 +1,5 @@
 import Container from "@/app/components/ui/Container"
-import { fakePost } from "@/app/lib/fake-post"
+import { prisma } from "@/app/lib/prisma"
 import Link from "next/link"
 
 type Props = {
@@ -8,7 +8,11 @@ type Props = {
 
 export default async function PostDetailPage({ params }: Props) {
   const { id } = await params
-  const post = fakePost.find((item) => item.id === id)
+const post = await prisma.post.findUnique({
+    where: { id },
+    include: { author: true },
+  })
+
 
   if (!post) {
     return (

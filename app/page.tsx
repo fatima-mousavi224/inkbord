@@ -1,10 +1,18 @@
 import PostList from "./components/posts/PostList"
 import Button from "./components/ui/Button"
 import Container from "./components/ui/Container"
-import { fakePost } from "./lib/fake-post"
+// import { fakePost } from "./lib/fake-post"
+import { prisma } from "./lib/prisma"
 
-export default function HomePage() {
-  const latestPosts = fakePost.slice(0, 2)
+export default async function HomePage() {
+  // const latestPosts = fakePost.slice(0, 2)
+
+  const postsFromDb = await prisma.post.findMany({
+  where: { published: true },
+  include: { author: true },
+  orderBy: { createdAt: "desc" },
+  take: 2,
+})
 
   return (
     <Container>
@@ -22,7 +30,7 @@ export default function HomePage() {
 
       <section className="mt-12">
         <h2 className="mb-4 text-2xl font-semibold">Latest posts</h2>
-        <PostList posts={latestPosts} />
+        <PostList posts={postsFromDb} />
       </section>
     </Container>
   )

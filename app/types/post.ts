@@ -1,7 +1,8 @@
 export type Post = {
-    id: string;
-    title: string;
-    excerpt: string;
-    author: string;
-    createdAt: string;
+  id: string
+  title: string
+  excerpt: string
+  content?: string
+  author: string
+  createdAt: string
 }
